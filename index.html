@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#17100d" />
+  <title>سبكترا للعطور — قطر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="announcement">شحن مجاني للطلبات فوق 300 ر.ق · توصيل سريع داخل الدوحة</div>
+
+  <header class="header">
+    <button class="icon-button menu-button" id="menuButton" aria-label="القائمة">
+      <span></span><span></span>
+    </button>
+    <a class="brand" href="#" aria-label="سبكترا للعطور">
+      <strong>SPĒCTRA</strong>
+      <small>PERFUMES · QATAR</small>
+    </a>
+    <nav class="nav" id="mainNav">
+      <a class="active" href="#">الرئيسية</a>
+      <a href="#collection">العطور</a>
+      <a href="#collection" data-filter-link="رجالي">رجالي</a>
+      <a href="#collection" data-filter-link="نسائي">نسائي</a>
+      <a href="#story">قصتنا</a>
+    </nav>
+    <div class="header-actions">
+      <button class="lang-button" id="langButton" aria-label="تغيير اللغة">EN</button>
+      <button class="icon-button" id="searchButton" aria-label="البحث">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+      </button>
+      <button class="icon-button cart-button" id="cartButton" aria-label="السلة">
+        <svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L20.5 8H7"/><circle cx="10" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg>
+        <b id="cartCount">0</b>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-art" aria-hidden="true">
+        <div class="glow"></div>
+        <div class="hero-bottle bottle-amber">
+          <div class="bottle-cap"></div>
+          <div class="bottle-neck"></div>
+          <div class="bottle-glass">
+            <div class="bottle-label"><span>SPĒCTRA</span><small>NO. 01</small></div>
+          </div>
+        </div>
+        <div class="orb orb-one"></div>
+        <div class="orb orb-two"></div>
+      </div>
+      <div class="hero-copy">
+        <p class="eyebrow">مجموعة قطر الخاصة</p>
+        <h1>حضور يترك أثرًا</h1>
+        <p class="hero-description">عطور مختارة بعناية، تحكي شخصيتك وترافقك في كل لحظة.</p>
+        <a class="primary-button" href="#collection">اكتشف المجموعة <span>←</span></a>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="مزايا المتجر">
+      <div><span class="trust-number">01</span><p><strong>تغليف فاخر</strong><small>جاهز للإهداء</small></p></div>
+      <div><span class="trust-number">02</span><p><strong>توصيل سريع</strong><small>خلال 24–48 ساعة</small></p></div>
+      <div><span class="trust-number">03</span><p><strong>جودة مضمونة</strong><small>أصالة ومصدر موثوق</small></p></div>
+    </section>
+
+    <section class="collection" id="collection">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">مختاراتنا</p>
+          <h2>مجموعة العطور</h2>
+        </div>
+        <div class="filters" aria-label="تصنيفات العطور">
+          <button class="filter active" data-filter="الكل">الكل</button>
+          <button class="filter" data-filter="رجالي">رجالي</button>
+          <button class="filter" data-filter="نسائي">نسائي</button>
+          <button class="filter" data-filter="للجنسين">للجنسين</button>
+        </div>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+    </section>
+
+    <section class="story" id="story">
+      <div class="story-image">
+        <div class="story-bottle">
+          <div class="bottle-cap"></div><div class="bottle-neck"></div>
+          <div class="bottle-glass"><div class="bottle-label"><span>SPĒCTRA</span><small>QATAR</small></div></div>
+        </div>
+      </div>
+      <div class="story-copy">
+        <p class="eyebrow">روح الشرق</p>
+        <h2>اختيارات تعكس ذوقًا لا ينسى</h2>
+        <p>نقدم عطورًا استثنائية تجمع دفء العود والورد والوردية العربية مع لمسات حديثة تناسب أسلوب حياتك في قطر.</p>
+        <a class="text-link" href="#collection">تعرّف على الروائح <span>←</span></a>
+      </div>
+    </section>
+  </main>
+
+  <div class="search-overlay" id="searchOverlay" aria-hidden="true">
+    <button class="close-button" id="closeSearch" aria-label="إغلاق">×</button>
+    <div class="search-box">
+      <label for="searchInput">ابحث عن عطرك</label>
+      <input id="searchInput" type="search" placeholder="مثال: عود، ورد، مسك..." />
+    </div>
+  </div>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-header">
+      <h2>سلة التسوق</h2>
+      <button class="close-button" id="closeCart" aria-label="إغلاق">×</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter">
+      <div><span>الإجمالي</span><strong id="cartTotal">0 ر.ق</strong></div>
+      <button class="checkout-button">إتمام الطلب عبر واتساب</button>
+    </div>
+  </aside>
+  <div class="backdrop" id="backdrop"></div>
+
+  <footer>
+    <a class="brand footer-brand" href="#"><strong>SPĒCTRA</strong><small>PERFUMES · QATAR</small></a>
+    <p>عطور مختارة للحضور الذي لا يُنسى.</p>
+    <small>© 2026 سبكترا للعطور — قطر</small>
+    <a class="admin-link" href="/admin.html" style="margin-top:18px;color:#a99e91;font-size:9px">لوحة التحكم</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

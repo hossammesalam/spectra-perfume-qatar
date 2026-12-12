@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة تحكم سبكترا للعطور</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin-body">
+  <aside class="admin-sidebar">
+    <a class="brand admin-brand" href="/"><strong>SPĒCTRA</strong><small>PERFUMES · QATAR</small></a>
+    <nav>
+      <button class="side-link active" data-section="overview">نظرة عامة</button>
+      <button class="side-link" data-section="products">المنتجات</button>
+      <button class="side-link" data-section="categories">الفئات</button>
+      <button class="side-link" data-section="store">إعدادات المتجر</button>
+      <a class="side-link" href="/" target="_blank">عرض المتجر</a>
+    </nav>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-header">
+      <div><p>لوحة الإدارة</p><h1 id="sectionTitle">نظرة عامة</h1></div>
+      <button class="primary-button add-new" id="openProductModal">+ إضافة منتج</button>
+    </header>
+
+    <section class="admin-section active" id="overviewSection">
+      <div class="stats-grid">
+        <article class="stat-card"><span>زيارات المتجر</span><strong id="visitorCount">0</strong><small id="visitorChange">زيارات مسجلة</small></article>
+        <article class="stat-card"><span>الطلبات</span><strong id="orderCount">0</strong><small>طلبات تم تسجيلها</small></article>
+        <article class="stat-card"><span>قيمة المبيعات</span><strong id="salesValue">0 ر.ق</strong><small>إجمالي قيمة الطلبات</small></article>
+      </div>
+      <div class="admin-table-wrap orders-wrap">
+        <div class="orders-heading"><h2>آخر الطلبات</h2></div>
+        <table><thead><tr><th>رقم الطلب</th><th>المنتجات</th><th>القيمة</th><th>التاريخ</th><th>الحالة</th></tr></thead><tbody id="ordersTable"></tbody></table>
+      </div>
+      <div class="analytics-grid">
+        <article class="analytics-card"><h2>تحليل المبيعات</h2><div id="salesChart" class="sales-chart"></div></article>
+        <article class="analytics-card"><h2>أعلى المنتجات طلبًا</h2><div id="topProducts"></div></article>
+      </div>
+    </section>
+
+    <section class="admin-section" id="productsSection">
+      <div class="admin-toolbar">
+        <input id="adminSearch" type="search" placeholder="ابحث عن منتج..." />
+        <select id="adminCategoryFilter"><option value="">كل الفئات</option></select>
+      </div>
+      <div class="admin-table-wrap">
+        <table>
+          <thead><tr><th>المنتج</th><th>الفئة</th><th>السعر</th><th>المتوفر</th><th></th></tr></thead>
+          <tbody id="productsTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="admin-section" id="categoriesSection">
+      <div class="category-layout">
+        <form class="category-form" id="categoryForm">
+          <h2>إضافة فئة</h2>
+          <label>الاسم بالعربية<input name="nameAr" required /></label>
+          <label>الاسم بالإنجليزية<input name="nameEn" required /></label>
+          <button class="primary-button" type="submit">حفظ الفئة</button>
+        </form>
+        <div class="category-list" id="categoryList"></div>
+      </div>
+    </section>
+
+    <section class="admin-section" id="storeSection">
+      <form class="store-form" id="storeForm">
+        <h2>إعدادات المتجر</h2>
+        <label>اسم المتجر بالإنجليزية<input name="storeNameEn" value="SPĒCTRA PERFUMES" /></label>
+        <label>اسم المتجر بالعربية<input name="storeNameAr" value="سبكترا للعطور" /></label>
+        <label>رقم واتساب<input name="whatsapp" placeholder="974..." /></label>
+        <button class="primary-button" type="submit">حفظ الإعدادات</button>
+      </form>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="productModal" aria-hidden="true">
+    <div class="product-modal">
+      <div class="modal-header"><h2 id="productModalTitle">إضافة منتج</h2><button id="closeProductModal" type="button">×</button></div>
+      <form id="productForm">
+        <input type="hidden" name="id" />
+        <div class="form-grid">
+          <label>الاسم بالعربية<input name="nameAr" required /></label>
+          <label>الاسم بالإنجليزية<input name="nameEn" required /></label>
+          <label>الفئة<select name="category" id="productCategory" required></select></label>
+          <label>السعر (ر.ق)<input name="price" type="number" min="0" required /></label>
+          <label>الملاحظات بالعربية<input name="notesAr" /></label>
+          <label>الملاحظات بالإنجليزية<input name="notesEn" /></label>
+          <label>صورة المنتج
+            <input name="imageUrl" type="url" placeholder="https://..." />
+          </label>
+          <label>أو رفع صورة
+            <input name="imageFile" type="file" accept="image/*" />
+          </label>
+        </div>
+        <label class="check-label"><input name="available" type="checkbox" checked /> متوفر للطلب</label>
+        <div class="modal-actions"><button type="button" id="cancelProductModal">إلغاء</button><button class="primary-button" type="submit">حفظ المنتج</button></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
